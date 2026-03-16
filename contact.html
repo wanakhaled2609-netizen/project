@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8">
+<link rel="stylesheet" href="contact.css"> 
+<title>بيانات الاساسيه للمريض</title>
+</head>
+<body> 
+    <header>
+        <h2><a href="index.html">بيانات الاساسيه للمريض </a></h2>
+        <ul> 
+            <li><a href="index.html" class="active"> الرئيسيه </a></li> 
+            <li><a href="contact.html"> بيانات الاساسيه للمريض </a></li> 
+            <li><a href="الاحتياجات.html"> الاحتياجات </a></li> 
+            <li><a href="الوجبات.html"> الوجبات </a></li> 
+             
+            
+        </ul>
+    </header>
+  <div class="container">
+
+<h1>Medical Nutrition Assessment</h1>
+
+<h3 id="patientTitle"></h3>
+
+<div class="section">
+
+<h2>البيانات الأساسية</h2>
+
+<div class="grid">
+
+
+<div>
+<label>اسم المريض</label>
+<input type="text" id="patientName" placeholder="اكتب اسم المريض" oninput="savePatientData()">
+</div>
+
+<div>
+<label>العمر</label>
+<input type="number" id="age" oninput="savePatientData()">
+</div>
+
+<div>
+<label>الوزن (kg)</label>
+<input type="number" id="weight" oninput="savePatientData()">
+</div>
+
+<div>
+<label>الطول (cm)</label>
+<input type="number" id="height" oninput="savePatientData()">
+</div>
+
+<div>
+<label>الجنس</label>
+<select id="gender" onchange="updateActivity(); savePatientData()">
+<option value="">اختر</option>
+<option value="male">ذكر</option>
+<option value="female">أنثى</option>
+</select>
+</div>
+
+<div>
+<label>الحالة الاجتماعية</label>
+<select id="marital">
+<option>أعزب</option>
+<option>متزوج</option>
+<option>أرمل</option>
+</select>
+</div>
+
+<div>
+<label>الحالة الاقتصادية</label>
+<select id="economic">
+<option>تحت المتوسط</option>
+<option>متوسط</option>
+<option>فوق المتوسط</option>
+</select>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>النشاط البدني</h2>
+
+<label>مستوى النشاط</label>
+
+<select id="activity">
+<option value="">اختر الجنس أولاً</option>
+</select>
+</div>
+
+<div class="section">
+
+<h2>قياسات الجسم</h2>
+
+<div class="grid">
+
+<div>
+<label>طول الذراع (cm)</label>
+<input type="number" id="armLength" oninput="calculateMidArm()">
+
+<p class="result">
+Mid Arm = <span id="midArm">0</span>
+</p>
+</div>
+
+<div>
+
+<label>محيط الذراع (cm)</label>
+
+<input type="number" id="armCircumference" oninput="checkArm()">
+
+<div id="armMessage" class="message"></div>
+
+</div>
+
+<div>
+
+<label>محيط الخصر (cm)</label>
+
+<input type="number" id="waist" oninput="checkWaist()">
+
+<div id="waistMessage" class="message"></div>
+
+</div>
+
+<div class="imageBox">
+
+<img src="DpQyeEBWkAIavRx.jpg" alt="Mid Arm Measurement">
+
+<p>طريقة قياس محيط الخصر</p>
+
+
+</div>
+
+<div class="section">
+
+<h2>التغذية</h2>
+
+<label>الطعام المفضل</label>
+<textarea id="favoriteFood"></textarea>
+
+<label>الطعام غير المفضل</label>
+<textarea id="dislikedFood"></textarea>
+
+</div>
+
+<div class="section">
+
+<h2>الحالة المعيشية</h2>
+
+<label>طريقة المعيشة</label>
+
+<select id="living">
+<option>يعيش بمفرده</option>
+<option>يعيش مع شخص آخر</option>
+</select>
+
+<label>عدد مرات الإخراج في الأسبوع</label>
+<input type="number" id="bowel">
+
+</div>
+
+<div class="section">
+
+<h2>Stress Factor</h2>
+
+<select id="stress">
+
+<option value="1">None</option>
+<option value="1.1">Infection Mild</option>
+<option value="1.2">Infection Moderate</option>
+<option value="1.3">Infection Severe</option>
+<option value="1.4">Peritonitis</option>
+
+<option value="1.2">Operation Minor</option>
+<option value="1.3">Operation Major</option>
+
+<option value="1.2">Post-op</option>
+
+<option value="1.3">Burn 10%-20% </option>
+<option value="1.5">Burn 20-40%</option>
+<option value="1.8">Burn >40%</option>
+
+<option value="1.4">Trauma Multiple</option>
+<option value="1.3">Trauma Blunt</option>
+<option value="1.3">Trauma Skeletal</option>
+
+<option value="1.2">Cancer</option>
+
+</select>
+
+</div>
+
+<div class="section">
+
+<label>ملاحظات</label>
+
+<textarea id="notes"></textarea>
+
+</div>
+
+<div class="downloadBox">
+
+<button class="saveBtn" onclick="toggleDownloadMenu()">تنزيل التقرير</button>
+
+<div id="downloadMenu" class="downloadMenu">
+
+<button onclick="downloadWord()">تحميل Word</button>
+
+
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

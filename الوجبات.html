@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>توزيع الوجبات</title>
+
+<link rel="stylesheet" href="meal.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h2><a href="index.html">الوجبات</a></h2>
+
+<ul>
+
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="contact.html">بيانات المريض</a></li>
+<li><a href="الاحتياجات.html">الاحتياجات</a></li>
+<li><a href="الوجبات.html" class="active">الوجبات</a></li>
+
+
+</ul>
+
+</header>
+
+<h1>جدول توزيع الوجبات</h1>
+
+<div class="container">
+
+<table>
+
+<tr>
+<th>العنصر</th>
+<th>القيمة الأساسية</th>
+<th>فطار</th>
+<th>سناك</th>
+<th>غداء</th>
+<th>سناك</th>
+<th>عشاء</th>
+</tr>
+
+<tr>
+<td>السعرات</td>
+<td id="baseEnergy"></td>
+<td id="energy1"></td>
+<td id="energy2"></td>
+<td id="energy3"></td>
+<td id="energy4"></td>
+<td id="energy5"></td>
+</tr>
+
+<tr>
+<td>الكربوهيدرات</td>
+<td id="baseCarbs"></td>
+<td id="carb1"></td>
+<td id="carb2"></td>
+<td id="carb3"></td>
+<td id="carb4"></td>
+<td id="carb5"></td>
+</tr>
+
+<tr>
+<td>البروتين</td>
+<td id="baseProtein"></td>
+<td id="protein1"></td>
+<td id="protein2"></td>
+<td id="protein3"></td>
+<td id="protein4"></td>
+<td id="protein5"></td>
+</tr>
+
+<tr>
+<td>الدهون</td>
+<td id="baseFat"></td>
+<td id="fat1"></td>
+<td id="fat2"></td>
+<td id="fat3"></td>
+<td id="fat4"></td>
+<td id="fat5"></td>
+</tr>
+
+<tr>
+
+<td>النسبة المئوية</td>
+
+<td>-</td>
+
+<td>
+<select class="percent">
+<option value="0">0%</option>
+<option value="25">25%</option>
+<option value="30">30%</option>
+<option value="35">35%</option>
+</select>
+</td>
+
+<td>
+<select class="percent">
+<option value="0">0%</option>
+<option value="10">10%</option>
+<option value="15">15%</option>
+<option value="20">20%</option>
+</select>
+</td>
+
+<td>
+<select class="percent">
+<option value="0">0%</option>
+<option value="30">30%</option>
+<option value="35">35%</option>
+<option value="40">40%</option>
+</select>
+</td>
+
+<td>
+<select class="percent">
+<option value="0">0%</option>
+<option value="10">10%</option>
+<option value="15">15%</option>
+<option value="20">20%</option>
+</select>
+</td>
+
+<td>
+<select class="percent">
+<option value="0">0%</option>
+<option value="20">20%</option>
+<option value="25">25%</option>
+<option value="30">30%</option>
+</select>
+</td>
+
+</tr>
+<tr>
+<td>الصنف</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+
+</tr>
+
+<tr>
+<td>الكمية</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+
+</tr>
+
+<tr>
+<td>المكيال</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+
+</tr>
+
+<tr>
+
+<td>الملاحظات</td>
+
+<td><textarea></textarea></td>
+<td><textarea></textarea></td>
+<td><textarea></textarea></td>
+<td><textarea></textarea></td>
+<td><textarea></textarea></td>
+<td><textarea></textarea></td>
+
+</tr>
+
+</table>
+
+</div>
+<div id="percentWarning" style="margin-top:10px;font-weight:bold"></div>
+
+<div class="button-box">
+
+<button onclick="distribute()">احسب التوزيع</button>
+<button onclick="downloadWord()">تحميل Word</button>
+
+</div>
+
+<script src="meal.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>الاحتياجات الغذائية</title>
+
+<link rel="stylesheet" href="calc.css">
+
+</head>
+
+
+<body onload="loadPatientData()">
+
+<header>
+
+<h2><a href="index.html">تقييم التغذية</a></h2>
+
+<ul>
+
+<li><a href="index.html">الرئيسية</a></li>
+
+<li><a href="contact.html">بيانات المريض</a></li>
+
+<li><a href="needs.html">الاحتياجات</a></li>
+
+<li><a href="الوجبات.html">الوجبات</a></li>
+
+
+ 
+
+
+
+</ul>
+
+</header>
+
+
+<div class="container">
+
+<h1> الاحتياجات الغذائية للمريض</h1>
+
+
+<!-- بيانات المريض -->
+
+<div class="section">
+
+<h2>بيانات المريض</h2>
+
+<div class="grid">
+
+<div>
+
+<label>اسم المريض</label>
+
+<input type="text" id="patientName">
+
+</div>
+
+<div>
+
+<label>العمر</label>
+
+<input type="number" id="age">
+
+</div>
+
+<div>
+
+<label>الوزن (kg)</label>
+
+<input type="number" id="weight" oninput="calculateAll()">
+
+</div>
+
+<div>
+
+<label>الطول (cm)</label>
+
+<input type="number" id="height" oninput="calculateAll()">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- BMI -->
+
+<div class="section">
+
+<h2>BMI</h2>
+
+<p>القانون : الوزن ÷ (الطول بالمتر)²</p>
+
+<input id="bmi" readonly>
+
+<span id="bmiStatus"></span>
+
+</div>
+
+
+
+<!-- IBW -->
+
+<div class="section">
+
+<h2>Ideal Body Weight</h2>
+
+<p>القانون : الطول² × 25</p>
+
+<input id="ibw" readonly>
+
+</div>
+
+
+
+<!-- Adjusted BW -->
+
+<div class="section">
+
+<h2>Adjusted Body Weight</h2>
+
+<p>القانون : (الوزن الفعلي − IBW) × 0.4 + IBW</p>
+
+<input id="adjBw" readonly>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>السعرات الكلية</h2>
+
+<p>القانون : الوزن المستخدم × kcal</p>
+
+<label>الوزن المستخدم</label>
+<input id="usedWeight" readonly>
+
+<label>اختر المعامل</label>
+<select id="energyFactor" onchange="calculateEnergy()">
+<option value="">اختر</option>
+<option value="25">25</option>
+<option value="30">30</option>
+</select>
+
+<label>السعرات الكلية</label>
+<input id="totalEnergy" readonly>
+
+</div>
+
+<!-- البروتين -->
+
+<div class="section">
+
+<h2>احتياجات البروتين</h2>
+
+<p>القانون : الوزن المستخدم × جرام البروتين</p>
+
+<label>جرام البروتين لكل كغ</label>
+
+<input type="number" id="proteinRange" step="0.1" oninput="calculateAll()">
+
+<div class="grid">
+
+<div>
+
+<label>جرامات البروتين</label>
+
+<input id="proteinGrams" readonly>
+
+</div>
+
+<div>
+
+<label>سعرات البروتين</label>
+
+<input id="proteinCalories" readonly>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- الدهون -->
+
+<div class="section">
+
+<h2>احتياجات الدهون</h2>
+
+<p>القانون : Total Energy × 25%</p>
+
+<div class="grid">
+
+<div>
+
+<label>جرامات الدهون</label>
+
+<input id="fatGrams" readonly>
+
+</div>
+
+<div>
+
+<label>سعرات الدهون</label>
+
+<input id="fatCalories" readonly>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- الكربوهيدرات -->
+
+<div class="section">
+
+<h2>احتياجات الكربوهيدرات</h2>
+
+<p>القانون : Total Energy − (Protein + Fat)</p>
+
+<div class="grid">
+
+<div>
+
+<label>جرامات الكربوهيدرات</label>
+
+<input id="carbGrams" readonly>
+
+</div>
+
+<div>
+
+<label>سعرات الكربوهيدرات</label>
+
+<input id="carbCalories" readonly>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- زر الحساب -->
+
+<div style="text-align:center;margin-top:30px">
+
+<button onclick="calculateAll()">احسب</button>
+
+</div>
+
+
+
+<!-- الجدول النهائي -->
+
+<div class="section">
+
+<h2>النتائج النهائية</h2>
+
+<table border="1" width="100%" id="resultsTable">
+
+<tr>
+
+<th>العنصر</th>
+
+<th>السعرات kcal</th>
+
+<th>الجرامات g</th>
+
+</tr>
+
+<tr>
+
+<td>إجمالي الطاقة</td>
+
+<td id="totalEnergyCell"></td>
+
+<td>-</td>
+
+</tr>
+
+<tr>
+
+<td>البروتين</td>
+
+<td id="proteinCaloriesCell"></td>
+
+<td id="proteinGramsCell"></td>
+
+</tr>
+
+<tr>
+
+<td>الدهون</td>
+
+<td id="fatCaloriesCell"></td>
+
+<td id="fatGramsCell"></td>
+
+</tr>
+
+<tr>
+
+<td>الكربوهيدرات</td>
+
+<td id="carbCaloriesCell"></td>
+
+<td id="carbGramsCell"></td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- زر الحفظ -->
+
+<div style="text-align:center">
+
+<button onclick="downloadWord()">حفظ التقرير Word</button>
+
+</div>
+
+
+</div>
+
+
+<script src="calc.js"></script>
+
+</body>
+
+</html>
